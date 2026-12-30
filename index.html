@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Paula+</title>
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Space+Grotesk:wght@400;500;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css?v=6">
+    <link rel="icon" type="image/png" href="assets/favicon.png">
+</head>
+<body>
+<div class="background-gradient"></div>
+<header>
+    <div class="logo">
+        <img
+        src="assets/favicondark.png"
+        alt="Paula+"
+        class="logoIcon"
+    >
+    </div>
+    <div class="languageSwitcher">
+    <button id="englishBtn">
+        EN
+    </button>
+    <span>/</span>
+    <button id="spanishBtn">
+        ES
+    </button>
+    <button
+    id="settingsBtn"
+    class="filterButton">
+    📺
+</button>
+</div>
+</header>
+<section class="hero">
+    <h1 id="pageTitle">My private cinema.</h1>
+    <p id="movieCounter">
+        Loading...
+    </p>
+    <div id="listActions" class="hidden">
+        <button type="button" id="backToAllBtn" class="filterButton"></button>
+        <button type="button" id="addToListBtn" class="filterButton"></button>
+        <button type="button" id="renameListBtn" class="filterButton"></button>
+        <button type="button" id="deleteListBtn" class="filterButton"></button>
+    </div>
+</section>
+<div class="topControls">
+    <input
+        type="text"
+        id="searchInput"
+        placeholder="Search your watchlist..."
+    >
+<div class="filterDropdown">
+    <button type="button" id="sortBtn" class="filterButton" aria-expanded="false"></button>
+    <div id="sortMenu" class="filterMenu hidden"></div>
+</div>
+<div class="filterDropdown">
+    <button type="button" id="genreBtn" class="filterButton" aria-expanded="false"></button>
+    <div id="genreMenu" class="filterMenu hidden"></div>
+</div>
+<select id="platformFilter" class="filterButton">
+    <option value="all">
+        All Movies
+    </option>
+</select>
+<button type="button" id="releasedFilterBtn" class="filterButton">
+    Released Only
+</button>
+<div class="listsDropdown">
+    <button type="button" id="listsBtn" class="filterButton" aria-expanded="false"></button>
+    <div id="listsMenu" class="hidden">
+        <button type="button" id="newListBtn"></button>
+        <form id="newListForm" class="hidden">
+            <input id="newListName" type="text" maxlength="40" required>
+            <button type="submit" id="createListBtn"></button>
+        </form>
+        <div id="listButtons"></div>
+    </div>
+</div>
+</div>
+<main>
+    <div id="movieGrid">
+    </div>
+</main>
+<button id="randomMovieButton">
+    🎲
+</button>
+<button id="scrollTopButton">
+    ▲
+</button>
+<button id="addMovieButton">
+    +
+</button>
+<!-- Add Movie Modal -->
+<div id="modalOverlay" class="hidden">
+    <div id="addMovieModal">
+        <button id="closeModal">
+            ✖
+        </button>
+        <h2>Add a movie</h2>
+        <input
+            id="modalSearch"
+            type="text"
+            placeholder="Search a movie..."
+        >
+        <div id="searchResults">
+        </div>
+    </div>
+</div>
+<!-- Add to list Modal -->
+<div id="listPickerOverlay" class="hidden">
+    <div id="listPicker">
+        <button type="button" id="closeListPicker">✖</button>
+        <h2 id="listPickerTitle"></h2>
+        <input id="listPickerSearch" type="text">
+        <div id="listPickerResults"></div>
+    </div>
+</div>
+<!-- Lists of one movie -->
+<div id="movieListsOverlay" class="hidden">
+    <div id="movieListsModal">
+        <button type="button" id="closeMovieLists">✖</button>
+        <h2 id="movieListsTitle"></h2>
+        <p id="movieListsName"></p>
+        <div id="movieListsOptions"></div>
+        <form id="movieListsForm">
+            <input id="movieListsNewName" type="text" maxlength="40" required>
+            <button type="submit" id="movieListsCreate" class="filterButton"></button>
+        </form>
+    </div>
+</div>
+<div id="deleteBanner" class="deleteBanner hidden">
+    <span id="deleteText"> Remove movie? </span>
+    <div class="deleteActions">
+        <button id="cancelDelete">
+            ✖
+        </button>
+        <button id="confirmDelete">
+            Delete
+        </button>
+    </div>
+</div>
+<div id="moviePreviewOverlay" class="hidden">
+    <div id="moviePreviewContent">
+    </div>
+</div>
+<div id="randomMovieModal">
+    <div id="randomMovieBackdrop" class="randomMovieContent">
+    <span id="closeRandomMovie">✕</span>
+    <div class="randomMovieInfo">
+        <h2 id="randomMovieTitle"></h2>
+        <p id="randomMovieOverview"></p>
+        <p id="randomMovieStreaming"></p>
+<button id="rerollMovie">
+            Pick Another
+        </button>
+    </div>
+</div>
+</div>
+<div id="randomMovieInfo"></div>
+<div
+    id="settingsModal"
+    class="hidden">
+    <div id="settingsContent">
+    <button id="closeSettings">
+        ✖
+    </button>
+    <h2 id="settingsTitle">
+    My Streaming Services
+</h2>
+        <div id="servicesList">
+        </div>
+        <button id="saveServices">
+            Save
+        </button>
+    </div>
+</div>
+<script src="config.js"></script>
+<script src="storage.js?v=6"></script>
+<script src="language.js?v=6"></script>
+<script src="tmdb.js?v=3"></script>
+<script src="app.js?v=6"></script>
+</body>
+</html>
